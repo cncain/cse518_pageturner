@@ -1,0 +1,288 @@
+/* ==========================================================================
+   PageTurner - extension styles  (cream background, light blue accents)
+   One file for every extension page (landing, popup, camera panel).
+   Pages are told apart with :has() so no HTML changes are needed:
+     popup  -> body:has(#toggleButton)
+     panel  -> body:has(#video)
+
+   Link it from EVERY page's <head>, adjusting the path:
+     <link rel="stylesheet" href="../css/extension.css">
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Design tokens
+   -------------------------------------------------------------------------- */
+@font-face {
+    font-family: "Marck Script";
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+    src: url("../fonts/marck-script-latin-400-normal.woff2") format("woff2");
+}
+
+:root {
+    --bg: #fefaee;              /* cream */
+    --card: #fefaee;            /* lighter cream for inner cards */
+    --blue: #8fd0f5;            /* light blue: border, toggle, buttons, accents */
+    --blue-hover: #74c2ee;
+    --blue-soft: #e3f3fc;       /* pale tint for hovers / prompts */
+    --blue-deep: #3d9bd0;       /* focus rings only */
+    --text: #111111;            /* black */
+    --text-muted: #3a3a3a;
+    --track: #fefaee;           /* toggle track when off */
+
+    --radius-sm: 10px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --font-display: "Marck Script", "Segoe Script", cursive;
+}
+
+/* --------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important; /* keeps cameraButton.hidden = true working */
+}
+
+/* !important on the page colours so styles inside your HTML can't turn it white */
+html {
+    background: var(--bg) !important;
+}
+
+body {
+    margin: 10px;
+    padding: 22px 20px;
+    font-family: var(--font);
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: center;
+    color: var(--text) !important;
+    background: var(--bg) !important;
+    border: 3px solid var(--blue);
+    border-radius: var(--radius-lg);
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+    margin: 0 0 6px;
+    font-family: var(--font-display);
+    font-weight: 400;        /* the font only has one weight; bold would be faked */
+    line-height: 1.25;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    color: var(--text);
+}
+h1 { font-size: 19px; }
+h2 { font-size: 15px; }
+h3 { font-size: 14px; }
+
+p {
+    margin: 0 0 10px;
+    color: var(--text-muted);
+}
+
+a {
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: var(--blue);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 2px;
+}
+a:hover { background: var(--blue-soft); }
+
+/* --------------------------------------------------------------------------
+   Buttons (shared)
+   -------------------------------------------------------------------------- */
+button {
+    font: inherit;
+    font-weight: 600;
+    padding: 9px 18px;
+    border: 2px solid var(--blue);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.05s ease;
+}
+button:active { transform: translateY(1px); }
+
+button:focus-visible,
+input[type="checkbox"]:focus-visible {
+    outline: 2px solid var(--blue-deep);
+    outline-offset: 2px;
+}
+
+/* primary: filled light blue */
+#allowButton,
+#cameraButton {
+    background: var(--blue);
+    color: var(--text);
+}
+#allowButton:hover,
+#cameraButton:hover {
+    background: var(--blue-hover);
+    border-color: var(--blue-hover);
+}
+
+/* secondary: outlined */
+#denyButton {
+    background: transparent;
+    color: var(--text);
+}
+#denyButton:hover {
+    background: var(--blue-soft);
+}
+
+/* ==========================================================================
+   POPUP
+   ========================================================================== */
+body:has(#toggleButton) {
+    width: 300px; /* plus 10px margin each side = 320px popup */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Main on/off switch */
+#toggleButton {
+    appearance: none;
+    -webkit-appearance: none;
+    position: relative;
+    display: inline-block;
+    vertical-align: middle;
+    flex-shrink: 0;
+    width: 48px;
+    height: 27px;
+    margin: 0 8px;
+    border-radius: 999px;
+    background: var(--track);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+#toggleButton::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease;
+}
+#toggleButton:checked {
+    background: var(--blue);
+}
+#toggleButton:checked::after {
+    transform: translateX(21px);
+}
+
+/* Secondary option shown once the extension is on */
+#hiddenCheckbox {
+    width: 100%;
+    margin-top: 16px;
+    padding: 12px 14px;
+    text-align: center;
+    background: var(--card);
+    border: 2px solid var(--blue);
+    border-radius: var(--radius-md);
+}
+#gestureList {
+    width: 16px;
+    height: 16px;
+    margin: 0 8px 0 0;
+    vertical-align: -3px;
+    accent-color: var(--blue-deep);
+    cursor: pointer;
+}
+
+/* Camera permission prompt */
+#hiddenPermission {
+    width: 100%;
+    margin-top: 16px;
+    padding: 16px;
+    text-align: center;
+    background: var(--blue-soft);
+    border: 2px solid var(--blue);
+    border-radius: var(--radius-md);
+}
+#hiddenPermission p {
+    color: var(--text);
+}
+#allowButton,
+#denyButton {
+    margin: 4px 4px 0;
+}
+
+/* Labels next to the controls */
+body:has(#toggleButton) label {
+    cursor: pointer;
+    font-weight: 500;
+    vertical-align: middle;
+}
+
+/* ==========================================================================
+   CAMERA PANEL (lives inside the 240 x 220 iframe on the web page)
+   Tip: set the iframe's own border to 'none' in content.js (showPanel)
+   so you don't get a double border.
+   ========================================================================== */
+body:has(#video) {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+}
+
+#video {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    object-fit: cover;
+    background: var(--blue-soft);
+    transform: scaleX(-1); /* mirror view feels natural; does not affect recognition */
+}
+
+#label {
+    padding: 8px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-align: center;
+    color: var(--text);
+    background: var(--bg);
+    border-top: 2px solid var(--blue);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* "Start camera" / retry button, centred over the video */
+#cameraButton {
+    position: absolute;
+    top: 42%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+#cameraButton:active {
+    transform: translate(-50%, calc(-50% + 1px));
+}
+
+/* --------------------------------------------------------------------------
+   Respect reduced-motion preferences
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
+}

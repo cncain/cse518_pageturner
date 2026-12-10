@@ -1,0 +1,27 @@
+<html>
+  <head>
+    <link rel="stylesheet" href="../styles.css">
+  </head>
+  <body>
+    <div>
+      <h3>Welcome to PageTurner!</h3>
+      <p>Toggle on to start hands free scrolling</p>
+    </div>
+    <div>
+      <label class="switch">
+        <input type="checkbox" id="toggleButton">
+        <span class="slider round"></span>
+      </label>
+    </div>
+    <div id="hiddenCheckbox">
+      <input type="checkbox" id="gestureList" name="gestureList" value="yes">
+      <label for="gestureList">Show available gestures</label>
+    </div>
+    <div id="hiddenPermission">
+      <h3 id="prompt">Allow gesture control to scroll this page?</h3>
+      <button id="allowButton">Allow</button>
+      <button id="denyButton">Deny</button>
+    </div>
+    <script src="../scripts/popup.js"></script>
+  </body>
+</html>

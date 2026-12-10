@@ -1,0 +1,29 @@
+{
+  "name": "PageTurner",
+  "description": "Gesture-based online recipe navigator.",
+  "version": "1.0",
+  "manifest_version": 3,
+  "permissions": ["activeTab", "scripting", "storage"],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["images/gesture_explanation.jpg", "html/panel.html"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "background": {"service_worker": "scripts/background.js"},
+  "action": {
+    "default_popup": "html/landing.html",
+    "default_icon": "images/cookie_logo.png"
+  },
+  "commands": {
+    "_execute_action": {
+        "suggested_key": {
+            "default": "Ctrl+Shift+1",
+            "mac": "Command+Shift+1"
+        }
+    }
+  }
+} 
